@@ -82,11 +82,9 @@ target_link_libraries(HardwareDevices PRIVATE
     user32
     gdi32
     cfgmgr32
-    iphlpapi
     wlanapi
 )
 
 target_link_options(HardwareDevices PRIVATE
     /DELAYLOAD:cfgmgr32.dll
-    /DELAYLOAD:iphlpapi.dll
 )

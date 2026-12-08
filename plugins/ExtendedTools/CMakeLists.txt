@@ -151,7 +151,6 @@ target_link_options(ExtendedTools PRIVATE
     /DELAYLOAD:cfgmgr32.dll
     /DELAYLOAD:oleaut32.dll
     /DELAYLOAD:tdh.dll
-    /DELAYLOAD:runtimeobject.dll
     /DELAYLOAD:tbs.dll
     /DELAYLOAD:winsta.dll
 )
