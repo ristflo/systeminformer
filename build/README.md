@@ -5,6 +5,17 @@ After running `build_init.cmd` you generally don't need to run it again unless t
 to the tools or third party libraries. If you're having trouble, when in doubt, run
 `build_init.cmd`. You may also build the solutions directly in Visual Studio.
 
+`build_init.cmd` builds the build tools, restores the Windows SDK and WDK NuGet packages listed
+in `packages.config` into `packages\` (via `build_packages.cmd`), then builds the third-party
+libraries. If `nuget.exe` is not on `PATH`, `build_packages.cmd` downloads it to `packages\nuget.exe`
+and checks its Microsoft signature. Without these packages the build silently falls back to the
+newest installed Windows SDK.
+
+The required Visual Studio components are listed in the repository's `.vsconfig`; import it in the
+Visual Studio Installer (More > Import configuration). Release builds enable Spectre mitigations and
+fail with MSB8040 if the "MSVC Spectre-mitigated libs" component is missing. ARM64 targets are
+skipped if the ARM64 build tools are not installed.
+
 For a Clang undefined behavior sanitizer build of the user-mode Debug targets, run
 `build_ubsan.cmd` from this directory. It requires CMake, Ninja, and `clang-cl` in a
 Visual Studio installation. The script configures and builds an isolated

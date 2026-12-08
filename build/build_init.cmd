@@ -26,10 +26,13 @@ endlocal & exit /b %ExitCode%
 
 REM -----------------------------------------------------------------------------
 REM Function: Main
-REM Description: Builds third-party dependencies first, then build tools.
+REM Description: Builds the build tools, restores the Windows SDK/WDK NuGet
+REM              packages, then builds third-party dependencies against them.
 REM -----------------------------------------------------------------------------
 :Main
 call "%~dp0build_tools.cmd" INIT
+if errorlevel 1 exit /b %errorlevel%
+call "%~dp0build_packages.cmd" INIT
 if errorlevel 1 exit /b %errorlevel%
 call "%~dp0build_thirdparty.cmd" INIT
 if errorlevel 1 exit /b %errorlevel%

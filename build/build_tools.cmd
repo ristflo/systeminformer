@@ -66,11 +66,8 @@ call :CleanupPath "tools\CustomBuildTool\bin\x64"
 if errorlevel 1 exit /b %errorlevel%
 call :CleanupPath "tools\CustomBuildTool\bin\x86"
 if errorlevel 1 exit /b %errorlevel%
-call :CleanupPath "tools\CustomBuildTool\bin\Release\net9.0-windows-arm64"
-if errorlevel 1 exit /b %errorlevel%
-call :CleanupPath "tools\CustomBuildTool\bin\Release\net9.0-windows-x64"
-if errorlevel 1 exit /b %errorlevel%
-call :CleanupPath "tools\CustomBuildTool\bin\Release\net9.0-windows-x86"
+REM Remove intermediate per-RID output folders for any target framework (e.g. net10.0-windows-x64).
+for /d %%D in ("tools\CustomBuildTool\bin\Release\net*-windows-*") do call :CleanupPath "%%~D"
 if errorlevel 1 exit /b %errorlevel%
 call :CleanupPath "tools\CustomBuildTool\obj"
 if errorlevel 1 exit /b %errorlevel%
